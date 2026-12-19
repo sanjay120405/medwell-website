@@ -476,6 +476,12 @@
     .order-actions .btn { flex: 1; text-align: center; cursor: pointer; border: none; }
     .order-btn-secondary { background: var(--teal-light); color: var(--teal-dark); }
     @media(max-width:640px){ .order-item { grid-template-columns: 1fr; text-align: left; } .order-item-remove { justify-self: end; } }
+  
+    .cart-ctrl { margin-top: 8px; }
+    .qty-stepper { display: flex; align-items: center; justify-content: space-between; width: 100%; background: var(--teal-light); border-radius: 8px; padding: 4px 6px; }
+    .qty-stepper .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: var(--teal); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .qty-stepper .qty-btn:hover { background: var(--teal-dark); }
+    .qty-stepper .qty-num { font-weight: 700; color: var(--teal-deeper); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -729,7 +735,7 @@
 
   function removeFromCart(id) {
     cart = cart.filter(c => c.id !== id);
-    saveCart(); updateCartBadge(); renderCartItems();
+    saveCart(); updateCartBadge(); renderCartItems(); refreshCardControls();
   }
 
   function changeCartQty(id, delta) {
@@ -737,7 +743,30 @@
     if (!item) return;
     item.qty += delta;
     if (item.qty <= 0) { removeFromCart(id); return; }
-    saveCart(); updateCartBadge(); renderCartItems();
+    saveCart(); updateCartBadge(); renderCartItems(); refreshCardControls();
+  }
+
+  function cardCartControlHtml(catId, prod) {
+    const existing = cart.find(c => c.id === cartId(catId, prod.name));
+    if (existing) {
+      return `<div class="qty-stepper">
+        <button class="qty-btn" type="button" data-delta="-1">−</button>
+        <span class="qty-num">${existing.qty}</span>
+        <button class="qty-btn" type="button" data-delta="1">+</button>
+      </div>`;
+    }
+    return '<button class="add-cart-btn" type="button">+ Add to Cart</button>';
+  }
+
+  function refreshCardControls() {
+    document.querySelectorAll('#productGrid .cart-ctrl').forEach(ctrl => {
+      const catId = ctrl.dataset.catId;
+      const prodName = ctrl.dataset.prodName;
+      const cat = CATEGORIES.find(c => c.id === catId);
+      const prod = cat && cat.products.find(p => p.name === prodName);
+      if (!prod) return;
+      ctrl.innerHTML = cardCartControlHtml(catId, prod);
+    });
   }
 
   function renderCartItems() {
@@ -923,17 +952,18 @@
         <div class="prod-info">
           <div class="prod-name">${prod.name}</div>
           ${priceHtml}
-          <button class="add-cart-btn" type="button">+ Add to Cart</button>
+          <div class="cart-ctrl" data-cat-id="${cat.id}" data-prod-name="${cartEsc(prod.name)}">${cardCartControlHtml(cat.id, prod)}</div>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(cat, i));
-      card.querySelector('.add-cart-btn').addEventListener('click', e => {
+      card.querySelector('.cart-ctrl').addEventListener('click', e => {
         e.stopPropagation();
-        addToCart(cat.id, cat.name, prod);
-        const btn = e.currentTarget;
-        btn.textContent = '\u2713 Added';
-        btn.classList.add('added');
-        setTimeout(() => { btn.textContent = '+ Add to Cart'; btn.classList.remove('added'); }, 1200);
+        const addBtn = e.target.closest('.add-cart-btn');
+        const qtyBtn = e.target.closest('.qty-btn');
+        const ctrl = card.querySelector('.cart-ctrl');
+        if (addBtn) { addToCart(cat.id, cat.name, prod); }
+        else if (qtyBtn) { changeCartQty(cartId(cat.id, prod.name), Number(qtyBtn.dataset.delta)); }
+        ctrl.innerHTML = cardCartControlHtml(cat.id, prod);
       });
       grid.appendChild(card);
     });
@@ -988,17 +1018,18 @@
         <div class="prod-info">
           <div class="prod-name">${prod.name}</div>
           ${priceHtml}
-          <button class="add-cart-btn" type="button">+ Add to Cart</button>
+          <div class="cart-ctrl" data-cat-id="${cat.id}" data-prod-name="${cartEsc(prod.name)}">${cardCartControlHtml(cat.id, prod)}</div>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(cat, i));
-      card.querySelector('.add-cart-btn').addEventListener('click', e => {
+      card.querySelector('.cart-ctrl').addEventListener('click', e => {
         e.stopPropagation();
-        addToCart(cat.id, cat.name, prod);
-        const btn = e.currentTarget;
-        btn.textContent = '\u2713 Added';
-        btn.classList.add('added');
-        setTimeout(() => { btn.textContent = '+ Add to Cart'; btn.classList.remove('added'); }, 1200);
+        const addBtn = e.target.closest('.add-cart-btn');
+        const qtyBtn = e.target.closest('.qty-btn');
+        const ctrl = card.querySelector('.cart-ctrl');
+        if (addBtn) { addToCart(cat.id, cat.name, prod); }
+        else if (qtyBtn) { changeCartQty(cartId(cat.id, prod.name), Number(qtyBtn.dataset.delta)); }
+        ctrl.innerHTML = cardCartControlHtml(cat.id, prod);
       });
       grid.appendChild(card);
     });
