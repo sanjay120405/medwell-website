@@ -447,6 +447,35 @@
       .floating-cta { bottom: 14px; right: 10px; gap: 7px; }
       .float-btn { padding: 11px 13px; font-size: 0.78rem; }
     }
+  
+    /* ── CART / CHECKOUT ── */
+    .cart-nav-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-light); color: var(--teal); border: 1.5px solid var(--teal); cursor: pointer; flex-shrink: 0; margin-left: 10px; }
+    .cart-nav-btn svg { width: 18px; height: 18px; }
+    .cart-nav-btn:hover { background: var(--teal); color: #fff; }
+    .cart-badge-count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; background: var(--orange); color: #fff; border-radius: 99px; font-size: 0.66rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .add-cart-btn { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--teal); color: #fff; border: 1.5px solid var(--teal); font-family: 'Poppins', sans-serif; font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .add-cart-btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+    .add-cart-btn.added { background: #27ae60; border-color: #27ae60; }
+    .order-overlay { position: fixed; inset: 0; background: rgba(4,20,20,.55); display: flex; align-items: center; justify-content: center; z-index: 999; opacity: 0; pointer-events: none; transition: opacity .25s; padding: 20px; }
+    .order-overlay.open { opacity: 1; pointer-events: auto; }
+    .order-card { background: #fff; border-radius: 16px; width: 100%; max-width: 640px; max-height: 86vh; overflow-y: auto; padding: 26px; position: relative; }
+    .order-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--teal-light); color: var(--teal-dark); cursor: pointer; font-size: 1rem; }
+    .order-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; color: var(--teal-deeper); }
+    .order-empty { color: var(--text-muted); padding: 24px 0; text-align: center; font-size: 0.9rem; }
+    .order-item { display: grid; grid-template-columns: 1.6fr 0.7fr 0.9fr 0.7fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .order-item-name { font-weight: 600; font-size: 0.85rem; color: var(--teal-deeper); }
+    .order-item-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+    .order-qty-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .order-qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-weight: 700; }
+    .order-item-remove { border: none; background: none; color: #c0392b; cursor: pointer; font-size: 1rem; }
+    .order-subtotal-row { display: flex; justify-content: space-between; padding-top: 14px; font-weight: 800; color: var(--teal-deeper); font-size: 1rem; }
+    .order-form { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .order-form input, .order-form textarea { padding: 10px 12px; border-radius: 8px; border: 1.5px solid #ddd; font-family: inherit; font-size: 0.86rem; resize: vertical; }
+    .order-error { color: #c0392b; font-size: 0.8rem; min-height: 16px; }
+    .order-actions { display: flex; gap: 10px; margin-top: 10px; }
+    .order-actions .btn { flex: 1; text-align: center; cursor: pointer; border: none; }
+    .order-btn-secondary { background: var(--teal-light); color: var(--teal-dark); }
+    @media(max-width:640px){ .order-item { grid-template-columns: 1fr; text-align: left; } .order-item-remove { justify-self: end; } }
   </style>
 </head>
 <body>
@@ -492,6 +521,7 @@
         <a href="../../index.html#contact">Contact Us</a>
       </nav>
       <a href="../../products.html" class="btn btn-primary nav-cta">Order Now</a>
+<button id="cartBtn" class="cart-nav-btn" aria-label="View cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge-count">0</span></button>
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -515,6 +545,7 @@
   </nav>
   <div class="mobile-menu-footer">
     <a href="../../index.html#contact" class="btn btn-primary" onclick="closeMobileMenu()">Request a Quote</a>
+    <button id="cartBtnMobile" class="cart-nav-btn" aria-label="View cart" type="button" style="margin:10px auto 0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge-count">0</span></button>
     <a href="tel:+918056584041" class="btn" style="border:2px solid var(--teal);color:var(--teal);" onclick="closeMobileMenu()">Call Us Now</a>
   </div>
 </div>
@@ -628,6 +659,30 @@
   </div>
 </div>
 
+
+<!-- CART / CHECKOUT MODAL -->
+<div id="orderOverlay" class="order-overlay" role="dialog" aria-modal="true">
+  <div class="order-card">
+    <button id="orderClose" class="order-close" aria-label="Close">&#x2715;</button>
+    <div class="order-title">Your Cart</div>
+    <div id="orderItemsList"></div>
+    <div class="order-form" id="orderFormWrap" style="display:none;">
+      <input type="text" id="orderName" placeholder="Full Name" autocomplete="name" />
+      <input type="tel" id="orderPhone" placeholder="Phone Number (10 digits)" autocomplete="tel" />
+      <textarea id="orderAddress" rows="2" placeholder="Delivery Address" autocomplete="street-address"></textarea>
+      <div class="order-error" id="orderError"></div>
+      <div class="order-actions">
+        <button class="btn order-btn-secondary" id="orderBackBtn" type="button">Back to Cart</button>
+        <button class="btn btn-primary" id="orderPlaceBtn" type="button">Place Order</button>
+      </div>
+    </div>
+    <div class="order-actions" id="orderCartActions">
+      <button class="btn order-btn-secondary" id="orderCancelBtn" type="button">Close</button>
+      <button class="btn btn-primary" id="orderCheckoutBtn" type="button">Checkout</button>
+    </div>
+  </div>
+</div>
+
 <script>window.FORCED_CATEGORY = 'commode-chair'; window.CATEGORY_PAGE_BASE = '../';</script>
 <script src="../../catalog-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -639,6 +694,143 @@
   const SB_URL = 'https://vogxaylmrzulbdltxrwv.supabase.co';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvZ3hheWxtcnp1bGJkbHR4cnd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyNzIwNjksImV4cCI6MjA5Njg0ODA2OX0.ARbGKniGQzbwmLB93Vey3Mr2vXsLYZIlP4nJRMqhfts';
   const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+  // ── CART (persisted across pages via localStorage) ──
+  const CART_KEY = 'medwell_cart_v1';
+  function loadCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+  }
+  function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+  let cart = loadCart();
+
+  function cartEsc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function cartId(catId, name) { return catId + '::' + name; }
+
+  function updateCartBadge() {
+    const total = cart.reduce((s, c) => s + c.qty, 0);
+    document.querySelectorAll('.cart-badge-count').forEach(el => el.textContent = total);
+  }
+
+  function addToCart(catId, catName, prod) {
+    const id = cartId(catId, prod.name);
+    const existing = cart.find(c => c.id === id);
+    if (existing) { existing.qty += 1; }
+    else {
+      cart.push({
+        id, category_id: catId, category_name: catName,
+        name: prod.name, image_path: prod.image_path || '',
+        price: (prod.price != null && prod.price !== '') ? Number(prod.price) : 0,
+        qty: 1
+      });
+    }
+    saveCart();
+    updateCartBadge();
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(c => c.id !== id);
+    saveCart(); updateCartBadge(); renderCartItems();
+  }
+
+  function changeCartQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) { removeFromCart(id); return; }
+    saveCart(); updateCartBadge(); renderCartItems();
+  }
+
+  function renderCartItems() {
+    const box = document.getElementById('orderItemsList');
+    const checkoutBtn = document.getElementById('orderCheckoutBtn');
+    if (cart.length === 0) {
+      box.innerHTML = '<div class="order-empty">Your cart is empty.</div>';
+      checkoutBtn.disabled = true;
+      return;
+    }
+    checkoutBtn.disabled = false;
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    box.innerHTML = cart.map(c => `
+      <div class="order-item">
+        <div>
+          <div class="order-item-name">${cartEsc(c.name)}</div>
+          <div class="order-item-sub">${cartEsc(c.category_name)}</div>
+        </div>
+        <div>${c.price > 0 ? '&#8377;' + c.price.toFixed(2) : '—'}</div>
+        <div class="order-qty-wrap">
+          <button class="order-qty-btn" data-id="${cartEsc(c.id)}" data-delta="-1" type="button">−</button>
+          <span>${c.qty}</span>
+          <button class="order-qty-btn" data-id="${cartEsc(c.id)}" data-delta="1" type="button">+</button>
+        </div>
+        <div>${c.price > 0 ? '&#8377;' + (c.price * c.qty).toFixed(2) : '—'}</div>
+        <button class="order-item-remove" data-id="${cartEsc(c.id)}" type="button">&#10005;</button>
+      </div>`).join('') + `<div class="order-subtotal-row"><span>Subtotal</span><span>&#8377;${subtotal.toFixed(2)}</span></div>`;
+  }
+
+  document.getElementById('orderItemsList').addEventListener('click', e => {
+    const rm = e.target.closest('.order-item-remove');
+    if (rm) { removeFromCart(rm.dataset.id); return; }
+    const qb = e.target.closest('.order-qty-btn');
+    if (qb) changeCartQty(qb.dataset.id, Number(qb.dataset.delta));
+  });
+
+  const orderOverlay = document.getElementById('orderOverlay');
+  function openCart() {
+    renderCartItems();
+    document.getElementById('orderFormWrap').style.display = 'none';
+    document.getElementById('orderCartActions').style.display = 'flex';
+    orderOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    orderOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.cart-nav-btn').forEach(btn => btn.addEventListener('click', openCart));
+  document.getElementById('orderClose').addEventListener('click', closeCart);
+  document.getElementById('orderCancelBtn').addEventListener('click', closeCart);
+  orderOverlay.addEventListener('click', e => { if (e.target === orderOverlay) closeCart(); });
+
+  document.getElementById('orderCheckoutBtn').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    document.getElementById('orderFormWrap').style.display = 'flex';
+    document.getElementById('orderCartActions').style.display = 'none';
+    document.getElementById('orderError').textContent = '';
+  });
+  document.getElementById('orderBackBtn').addEventListener('click', () => {
+    document.getElementById('orderFormWrap').style.display = 'none';
+    document.getElementById('orderCartActions').style.display = 'flex';
+  });
+
+  document.getElementById('orderPlaceBtn').addEventListener('click', async () => {
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const address = document.getElementById('orderAddress').value.trim();
+    const errEl = document.getElementById('orderError');
+    if (!name || !phone || !address) { errEl.textContent = 'Please fill in all fields.'; return; }
+    if (!/^[0-9]{10}$/.test(phone)) { errEl.textContent = 'Phone number must be exactly 10 digits.'; return; }
+    errEl.textContent = '';
+
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const placeBtn = document.getElementById('orderPlaceBtn');
+    placeBtn.disabled = true; placeBtn.textContent = 'Placing...';
+    const { error } = await sb.from('orders').insert({
+      customer_name: name, phone, address,
+      items: cart.map(c => ({ category: c.category_name, name: c.name, price: c.price, qty: c.qty })),
+      total, status: 'new'
+    });
+    placeBtn.disabled = false; placeBtn.textContent = 'Place Order';
+    if (error) { errEl.textContent = 'Could not place order. Please try again.'; console.error(error); return; }
+
+    cart = []; saveCart(); updateCartBadge();
+    document.getElementById('orderItemsList').innerHTML = '<div class="order-empty">&#10003; Order placed! We will contact you shortly.</div>';
+    document.getElementById('orderFormWrap').style.display = 'none';
+    document.getElementById('orderCartActions').style.display = 'flex';
+    setTimeout(closeCart, 2000);
+  });
+
+  updateCartBadge();
+
 
   async function loadCatalogProducts() {
     const { data, error } = await sb.from('catalog_products').select('*').order('sort_order', { ascending: true });
@@ -731,9 +923,18 @@
         <div class="prod-info">
           <div class="prod-name">${prod.name}</div>
           ${priceHtml}
+          <button class="add-cart-btn" type="button">+ Add to Cart</button>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(cat, i));
+      card.querySelector('.add-cart-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        addToCart(cat.id, cat.name, prod);
+        const btn = e.currentTarget;
+        btn.textContent = '\u2713 Added';
+        btn.classList.add('added');
+        setTimeout(() => { btn.textContent = '+ Add to Cart'; btn.classList.remove('added'); }, 1200);
+      });
       grid.appendChild(card);
     });
   }
@@ -787,9 +988,18 @@
         <div class="prod-info">
           <div class="prod-name">${prod.name}</div>
           ${priceHtml}
+          <button class="add-cart-btn" type="button">+ Add to Cart</button>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(cat, i));
+      card.querySelector('.add-cart-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        addToCart(cat.id, cat.name, prod);
+        const btn = e.currentTarget;
+        btn.textContent = '\u2713 Added';
+        btn.classList.add('added');
+        setTimeout(() => { btn.textContent = '+ Add to Cart'; btn.classList.remove('added'); }, 1200);
+      });
       grid.appendChild(card);
     });
   }
