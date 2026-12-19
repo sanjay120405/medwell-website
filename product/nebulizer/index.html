@@ -482,6 +482,14 @@
     .qty-stepper .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: var(--teal); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
     .qty-stepper .qty-btn:hover { background: var(--teal-dark); }
     .qty-stepper .qty-num { font-weight: 700; color: var(--teal-deeper); font-size: 0.85rem; }
+  
+    .cart-checkout-btn { width: auto; height: auto; padding: 10px 18px; border-radius: 99px; gap: 8px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.82rem; }
+    .cart-checkout-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .cart-checkout-btn .cart-btn-label { white-space: nowrap; }
+    @media(max-width:640px){
+      .cart-checkout-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; gap: 0; }
+      .cart-checkout-btn .cart-btn-label { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -602,7 +610,7 @@
         <p class="content-desc" id="contentDesc">High-grade stainless steel tools for all surgical specialties</p>
       </div>
       <div class="content-meta">
-        <button id="cartBtn" class="cart-nav-btn" aria-label="View cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge-count">0</span></button>
+        <button id="cartBtn" class="cart-nav-btn cart-checkout-btn" aria-label="View cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-btn-label">Checkout</span><span class="cart-badge-count">0</span></button>
         <span class="product-count-badge" id="countBadge">0 Products</span>
       </div>
     </div>
