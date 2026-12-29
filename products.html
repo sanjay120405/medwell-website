@@ -461,7 +461,8 @@
     .order-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--teal-light); color: var(--teal-dark); cursor: pointer; font-size: 1rem; }
     .order-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; color: var(--teal-deeper); }
     .order-empty { color: var(--text-muted); padding: 24px 0; text-align: center; font-size: 0.9rem; }
-    .order-item { display: grid; grid-template-columns: 1.6fr 0.7fr 0.9fr 0.7fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .order-item { display: grid; grid-template-columns: 44px 1.4fr 0.7fr 0.9fr 0.7fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .order-item-img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--teal-light); }
     .order-item-name { font-weight: 600; font-size: 0.85rem; color: var(--teal-deeper); }
     .order-item-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
     .order-qty-wrap { display: inline-flex; align-items: center; gap: 6px; }
@@ -677,21 +678,17 @@
 <div id="orderOverlay" class="order-overlay" role="dialog" aria-modal="true">
   <div class="order-card">
     <button id="orderClose" class="order-close" aria-label="Close">&#x2715;</button>
-    <div class="order-title">Your Cart</div>
+    <div class="order-title">Place Order</div>
     <div id="orderItemsList"></div>
-    <div class="order-form" id="orderFormWrap" style="display:none;">
+    <div class="order-form" id="orderFormWrap">
       <input type="text" id="orderName" placeholder="Full Name" autocomplete="name" />
       <input type="tel" id="orderPhone" placeholder="Phone Number (10 digits)" autocomplete="tel" />
       <textarea id="orderAddress" rows="2" placeholder="Delivery Address" autocomplete="street-address"></textarea>
       <div class="order-error" id="orderError"></div>
-      <div class="order-actions">
-        <button class="btn order-btn-secondary" id="orderBackBtn" type="button">Back to Cart</button>
-        <button class="btn btn-primary" id="orderPlaceBtn" type="button">Place Order</button>
-      </div>
     </div>
     <div class="order-actions" id="orderCartActions">
       <button class="btn order-btn-secondary" id="orderCancelBtn" type="button">Close</button>
-      <button class="btn btn-primary" id="orderCheckoutBtn" type="button">Checkout</button>
+      <button class="btn btn-primary" id="orderPlaceBtn" type="button">Place Order</button>
     </div>
   </div>
 </div>
@@ -778,16 +775,17 @@
 
   function renderCartItems() {
     const box = document.getElementById('orderItemsList');
-    const checkoutBtn = document.getElementById('orderCheckoutBtn');
+    const placeBtn = document.getElementById('orderPlaceBtn');
     if (cart.length === 0) {
       box.innerHTML = '<div class="order-empty">Your cart is empty.</div>';
-      checkoutBtn.disabled = true;
+      placeBtn.disabled = true;
       return;
     }
-    checkoutBtn.disabled = false;
+    placeBtn.disabled = false;
     const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
     box.innerHTML = cart.map(c => `
       <div class="order-item">
+        <img class="order-item-img" src="${cartEsc(c.image_path || '')}" alt="${cartEsc(c.name)}" onerror="this.style.visibility='hidden'" />
         <div>
           <div class="order-item-name">${cartEsc(c.name)}</div>
           <div class="order-item-sub">${cartEsc(c.category_name)}</div>
@@ -813,8 +811,7 @@
   const orderOverlay = document.getElementById('orderOverlay');
   function openCart() {
     renderCartItems();
-    document.getElementById('orderFormWrap').style.display = 'none';
-    document.getElementById('orderCartActions').style.display = 'flex';
+    document.getElementById('orderError').textContent = '';
     orderOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -827,18 +824,8 @@
   document.getElementById('orderCancelBtn').addEventListener('click', closeCart);
   orderOverlay.addEventListener('click', e => { if (e.target === orderOverlay) closeCart(); });
 
-  document.getElementById('orderCheckoutBtn').addEventListener('click', () => {
-    if (cart.length === 0) return;
-    document.getElementById('orderFormWrap').style.display = 'flex';
-    document.getElementById('orderCartActions').style.display = 'none';
-    document.getElementById('orderError').textContent = '';
-  });
-  document.getElementById('orderBackBtn').addEventListener('click', () => {
-    document.getElementById('orderFormWrap').style.display = 'none';
-    document.getElementById('orderCartActions').style.display = 'flex';
-  });
-
   document.getElementById('orderPlaceBtn').addEventListener('click', async () => {
+    if (cart.length === 0) return;
     const name = document.getElementById('orderName').value.trim();
     const phone = document.getElementById('orderPhone').value.trim();
     const address = document.getElementById('orderAddress').value.trim();
@@ -858,10 +845,8 @@
     placeBtn.disabled = false; placeBtn.textContent = 'Place Order';
     if (error) { errEl.textContent = 'Could not place order. Please try again.'; console.error(error); return; }
 
-    cart = []; saveCart(); updateCartBadge();
+    cart = []; saveCart(); updateCartBadge(); refreshCardControls();
     document.getElementById('orderItemsList').innerHTML = '<div class="order-empty">&#10003; Order placed! We will contact you shortly.</div>';
-    document.getElementById('orderFormWrap').style.display = 'none';
-    document.getElementById('orderCartActions').style.display = 'flex';
     setTimeout(closeCart, 2000);
   });
 
