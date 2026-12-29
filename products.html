@@ -1049,12 +1049,19 @@
     document.getElementById('contentTitle').textContent = cond.title;
     document.getElementById('contentDesc').textContent = cond.desc;
 
+    const catLists = cond.categories
+      .map(catId => CATEGORIES.find(c => c.id === catId))
+      .filter(Boolean)
+      .map(cat => cat.products.map((prod, i) => ({ cat, prod, i })));
+
     const results = [];
-    cond.categories.forEach(catId => {
-      const cat = CATEGORIES.find(c => c.id === catId);
-      if (!cat) return;
-      cat.products.forEach((prod, i) => results.push({ cat, prod, i }));
-    });
+    let remaining = true;
+    for (let round = 0; remaining; round++) {
+      remaining = false;
+      catLists.forEach(list => {
+        if (round < list.length) { results.push(list[round]); remaining = true; }
+      });
+    }
 
     document.getElementById('countBadge').textContent = results.length + ' Products';
 
