@@ -365,11 +365,29 @@
       background: #f4f4f4;
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
+      perspective: 900px;
     }
     .lb-img-area img {
       max-width: 100%; max-height: 58vh;
       object-fit: contain; display: block;
       transition: opacity .2s ease;
+      cursor: grab; touch-action: none; user-select: none;
+      will-change: transform;
+    }
+    .lb-img-area img:active { cursor: grabbing; }
+    .lb-360-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 10;
+      background: rgba(13,122,122,.9); color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 0.68rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 99px; display: flex; align-items: center; gap: 5px;
+      pointer-events: none;
+    }
+    .lb-360-hint {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,.55); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 0.68rem;
+      padding: 4px 10px; border-radius: 99px; pointer-events: none;
+      white-space: nowrap; transition: opacity .3s;
     }
     .lb-close {
       position: absolute; top: 12px; right: 12px;
@@ -658,7 +676,9 @@
   <div class="lb-card">
     <div class="lb-img-area">
       <button id="lbClose" class="lb-close" aria-label="Close">&#x2715;</button>
+      <span class="lb-360-badge">&#x21BB; 360&deg; Demo</span>
       <img id="lbImg" src="" alt="" />
+      <span class="lb-360-hint" id="lb360Hint">Drag to rotate &middot; Scroll to zoom</span>
     </div>
     <div class="lb-footer">
       <button id="lbPrev" class="lb-nav" aria-label="Previous">
@@ -1185,11 +1205,47 @@
     document.body.style.overflow = '';
   }
 
+  // ── 360°/3D-tilt demo viewer for the lightbox image ──
+  let lb3dRotX = 0, lb3dRotY = 0, lb3dScale = 1, lb3dDragging = false, lb3dLastX = 0, lb3dLastY = 0;
+  function lb3dApply() {
+    lbImg.style.transform = `rotateX(${lb3dRotX}deg) rotateY(${lb3dRotY}deg) scale(${lb3dScale})`;
+  }
+  function lb3dReset() {
+    lb3dRotX = 0; lb3dRotY = 0; lb3dScale = 1;
+    lbImg.style.transform = '';
+    const hint = document.getElementById('lb360Hint');
+    if (hint) { hint.style.opacity = '1'; }
+  }
+  lbImg.addEventListener('pointerdown', e => {
+    lb3dDragging = true;
+    lb3dLastX = e.clientX; lb3dLastY = e.clientY;
+    lbImg.setPointerCapture(e.pointerId);
+    const hint = document.getElementById('lb360Hint');
+    if (hint) hint.style.opacity = '0';
+  });
+  lbImg.addEventListener('pointermove', e => {
+    if (!lb3dDragging) return;
+    const dx = e.clientX - lb3dLastX;
+    const dy = e.clientY - lb3dLastY;
+    lb3dLastX = e.clientX; lb3dLastY = e.clientY;
+    lb3dRotY += dx * 0.5;
+    lb3dRotX = Math.max(-25, Math.min(25, lb3dRotX - dy * 0.5));
+    lb3dApply();
+  });
+  lbImg.addEventListener('pointerup', e => { lb3dDragging = false; });
+  lbImg.addEventListener('pointercancel', () => { lb3dDragging = false; });
+  lbImg.addEventListener('wheel', e => {
+    e.preventDefault();
+    lb3dScale = Math.max(0.6, Math.min(2.2, lb3dScale - e.deltaY * 0.001));
+    lb3dApply();
+  }, { passive: false });
+
   function updateLightbox() {
     const prod = lbCat.products[lbIdx];
     lbImg.style.opacity = '0';
     lbImg.src = prod.image_path || '';
     lbImg.alt = prod.name;
+    lb3dReset();
     lbImg.onload = () => { lbImg.style.opacity = '1'; };
     lbName.textContent = prod.name;
     const price = prod.price;
