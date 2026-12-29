@@ -531,6 +531,7 @@
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html" class="active">Products</a>
+        <a href="health-conditions.html">Shop by Health Condition</a>
         <a href="billing.html">Billing</a>
 
         <a href="index.html#contact">Contact Us</a>
@@ -552,6 +553,7 @@
   <nav>
     <a href="index.html" onclick="closeMobileMenu()">Home</a>
     <a href="products.html" onclick="closeMobileMenu()">Products</a>
+    <a href="health-conditions.html" onclick="closeMobileMenu()">Shop by Health Condition</a>
     <a href="billing.html" onclick="closeMobileMenu()">Billing</a>
 
     <a href="index.html#contact" onclick="closeMobileMenu()">Contact Us</a>
@@ -1025,6 +1027,86 @@
     });
   }
 
+  // ── Shop by Health Condition ──
+  const HEALTH_CONDITIONS = [
+    { key: 'heart-health', title: 'Heart Health & Blood Pressure Monitoring', desc: 'BP monitors, pulse oximeters, stethoscopes, heart monitoring devices.', categories: ['bp-monitor','pulse-oximeter','stethoscope'] },
+    { key: 'diabetes-care', title: 'Diabetes Care & Glucose Monitoring', desc: 'Glucometers, glucose strips, lancets, diabetes monitoring products.', categories: ['glucometer'] },
+    { key: 'respiratory-care', title: 'Respiratory & Oxygen Care', desc: 'Nebulizers, oxygen concentrators, suction machines, respiratory accessories.', categories: ['nebulizer','o2-concentrator','suction-machine','respirometer','bipap','cpap'] },
+    { key: 'personal-care', title: 'Personal Care, Continence & Hygiene', desc: 'Adult diapers, underpads, wipes, commode chairs, masks, gloves, sanitizers, hand wash.', categories: ['home-care','underpad','wipes','commode-chair','commode-raiser','bp-apparatus','general'] },
+    { key: 'mobility-rehab', title: 'Mobility, Rehabilitation & Orthopedic Care', desc: 'Wheelchairs, crutches, walking aids, knee braces, cervical collars, back supports, abdominal belts.', categories: ['wheelchair','walker','rehabilitation-aids'] },
+    { key: 'patient-care', title: 'Patient Care & Hospital Furniture', desc: 'Hospital beds, air mattresses, back rests, patient stretchers, bed pans, IV stands, examination tables.', categories: ['hospital-furniture','airbed','back-rest'] },
+    { key: 'wound-care', title: 'Wound Care, Surgical & Clinical Supplies', desc: 'Bandages, gauze, cotton, micropore tapes, surgical instruments, sterilizers, SS wares, dressing supplies.', categories: ['surgical-disposables','surgical-instruments','ss-wares','hospital-needs'] },
+    { key: 'mother-baby', title: 'Pregnancy, Mother & Baby Care', desc: 'Fetal Dopplers, baby weighing machines, maternity and baby care products.', categories: ['fetal-doppler','baby-diaper'] },
+    { key: 'pain-recovery', title: 'Temperature, Pain Relief & Recovery', desc: 'Digital and infrared thermometers, hot water bags, cold gel packs, eye masks, cushions.', categories: ['thermometer','hot-cold-bag'] },
+    { key: 'home-healthcare', title: 'Home Healthcare & Medical Equipment', desc: 'Weight machines, home monitoring devices, professional medical equipment and other healthcare devices.', categories: ['weight-machine','hemoglobin'] },
+  ];
+
+  function renderConditionResults(key) {
+    const cond = HEALTH_CONDITIONS.find(c => c.key === key);
+    if (!cond) { renderProducts(activeId); return; }
+    document.querySelectorAll('.cat-item, .mob-cat-btn').forEach(el => el.classList.remove('active'));
+
+    document.getElementById('contentTitle').textContent = cond.title;
+    document.getElementById('contentDesc').textContent = cond.desc;
+
+    const results = [];
+    cond.categories.forEach(catId => {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (!cat) return;
+      cat.products.forEach((prod, i) => results.push({ cat, prod, i }));
+    });
+
+    document.getElementById('countBadge').textContent = results.length + ' Products';
+
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = '';
+
+    if (results.length === 0) {
+      grid.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">No products found in this category yet.</p>`;
+      return;
+    }
+
+    results.forEach(({ cat, prod, i }) => {
+      const card = document.createElement('div');
+      card.className = 'prod-card fade-in';
+      const src = prod.image_path || '';
+      const price = prod.price;
+      const mrp = prod.mrp;
+      const hasDiscount = price != null && price !== '' && mrp != null && mrp !== '' && Number(mrp) > Number(price);
+      const discountPct = hasDiscount ? Math.round((1 - Number(price) / Number(mrp)) * 100) : 0;
+      const priceHtml = (price != null && price !== '')
+        ? `<div class="prod-price">
+             ${hasDiscount ? `<span class="prod-mrp">&#8377;${Number(mrp).toFixed(2)}</span>` : ''}
+             <span class="prod-now">&#8377;${Number(price).toFixed(2)}</span>
+           </div>`
+        : '';
+      const badgeHtml = hasDiscount ? `<div class="prod-badge">-${discountPct}%</div>` : '';
+      card.innerHTML = `
+        <div class="prod-img-wrap">
+          ${badgeHtml}
+          <img src="${src}" alt="${prod.name}" loading="lazy"
+               onerror="this.src='';this.parentElement.style.background='var(--teal-light)'" />
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">${prod.name}</div>
+          ${priceHtml}
+          <div class="cart-ctrl" data-cat-id="${cat.id}" data-prod-name="${cartEsc(prod.name)}">${cardCartControlHtml(cat.id, prod)}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => openLightbox(cat, i));
+      card.querySelector('.cart-ctrl').addEventListener('click', e => {
+        e.stopPropagation();
+        const addBtn = e.target.closest('.add-cart-btn');
+        const qtyBtn = e.target.closest('.qty-btn');
+        const ctrl = card.querySelector('.cart-ctrl');
+        if (addBtn) { addToCart(cat.id, cat.name, prod); }
+        else if (qtyBtn) { changeCartQty(cartId(cat.id, prod.name), Number(qtyBtn.dataset.delta)); }
+        ctrl.innerHTML = cardCartControlHtml(cat.id, prod);
+      });
+      grid.appendChild(card);
+    });
+  }
+
   function runSearch() {
     const query = document.getElementById('searchInput').value;
     if (query.trim() === '') {
@@ -1153,11 +1235,19 @@
     buildSidebar(); // re-run now that real per-category counts are known
 
     // ── Forced category (set by generated /product/<slug>/ pages),
-    //    otherwise fall back to URL hash, otherwise first category ──
-    const hash = window.FORCED_CATEGORY || location.hash.replace('#', '');
-    activeId = (hash && CATEGORIES.find(c => c.id === hash)) ? hash : (CATEGORIES[0] && CATEGORIES[0].id);
-    buildSidebar();
-    renderProducts(activeId);
+    //    otherwise a health-condition filter (?condition=key), otherwise
+    //    URL hash, otherwise first category ──
+    const conditionParam = new URLSearchParams(location.search).get('condition');
+    if (!window.FORCED_CATEGORY && conditionParam && HEALTH_CONDITIONS.some(c => c.key === conditionParam)) {
+      activeId = null;
+      buildSidebar();
+      renderConditionResults(conditionParam);
+    } else {
+      const hash = window.FORCED_CATEGORY || location.hash.replace('#', '');
+      activeId = (hash && CATEGORIES.find(c => c.id === hash)) ? hash : (CATEGORIES[0] && CATEGORIES[0].id);
+      buildSidebar();
+      renderProducts(activeId);
+    }
     // Scroll mobile tab into view after short delay (DOM ready)
     setTimeout(() => {
       const activeBtn = document.querySelector(`.mob-cat-btn[data-id="${activeId}"]`);
