@@ -213,8 +213,6 @@
     .content-title { font-family: 'Poppins', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
     .content-desc { font-size: 0.84rem; color: var(--text-muted); }
     .content-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .sort-select { font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--text); background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; cursor: pointer; outline: none; }
-    .sort-select:focus { border-color: var(--teal); }
     .product-count-badge { background: var(--teal-light); color: var(--teal); font-family: 'Poppins', sans-serif; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); }
 
     /* Search bar */
@@ -642,11 +640,6 @@
         <p class="content-desc" id="contentDesc">High-grade stainless steel tools for all surgical specialties</p>
       </div>
       <div class="content-meta">
-        <select id="sortSelect" class="sort-select">
-          <option value="recommended">Sort: Recommended</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-        </select>
         <button id="cartBtn" class="cart-nav-btn cart-checkout-btn" aria-label="View cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-btn-label">Checkout</span><span class="cart-badge-count">0</span></button>
         <span class="product-count-badge" id="countBadge">0 Products</span>
       </div>
@@ -1120,12 +1113,6 @@
     }
     renderSearchResults(query);
   }
-
-  document.getElementById('sortSelect').addEventListener('change', () => {
-    if (lastView.type === 'search') renderSearchResults(lastView.arg);
-    else if (lastView.type === 'condition') renderConditionResults(lastView.arg);
-    else renderProducts(lastView.arg || activeId);
-  });
 
   document.getElementById('searchBtn').addEventListener('click', runSearch);
   document.getElementById('searchInput').addEventListener('keydown', e => {
