@@ -850,9 +850,9 @@
 .explore-cats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media(min-width:620px){ .explore-cats-grid { grid-template-columns: repeat(3, 1fr); } }
 @media(min-width:960px){ .explore-cats-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-.cat-card { display: flex; flex-direction: column; align-items: center; border-radius: 22px; padding: 22px 14px 18px; text-align: center; transition: var(--transition); }
+.cat-card { display: flex; flex-direction: column; align-items: center; border-radius: 22px; padding: 28px 14px 22px; text-align: center; transition: var(--transition); }
 .cat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,.1); }
-.cat-card img { width: 100%; max-width: 150px; height: 110px; object-fit: contain; margin-bottom: 14px; }
+.cat-card-ico { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; font-size: 2.1rem; margin-bottom: 16px; }
 .cat-card-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--dark); }
 </style>
 <section class="explore-cats" id="products">
@@ -863,35 +863,35 @@
     </div>
     <div class="explore-cats-grid">
       <a class="cat-card reveal d1" href="product/surgicalinstruments/" style="background:#E7E4F8;">
-        <img src="surgical instruments.png" alt="Surgical Instruments" />
+        <div class="cat-card-ico">✂️</div>
         <div class="cat-card-name">Surgical Instruments</div>
       </a>
       <a class="cat-card reveal d2" href="product/surgicaldisposables/" style="background:#E3F3E6;">
-        <img src="Surgical Disposables.png" alt="Surgical Disposables" />
+        <div class="cat-card-ico">😷</div>
         <div class="cat-card-name">Surgical Disposables</div>
       </a>
       <a class="cat-card reveal d3" href="product/hospitalfurniture/" style="background:#E3EEFB;">
-        <img src="Hospital Furniture.png" alt="Hospital Furniture" />
+        <div class="cat-card-ico">🛏️</div>
         <div class="cat-card-name">Hospital Furniture</div>
       </a>
       <a class="cat-card reveal d4" href="product/rehabilitationaids/" style="background:#FDE8ED;">
-        <img src="Patient Wheelchairs.png" alt="Rehabilitation Aids" />
+        <div class="cat-card-ico">♿</div>
         <div class="cat-card-name">Rehabilitation Aids</div>
       </a>
       <a class="cat-card reveal d1" href="product/diaper/" style="background:#FFF3DA;">
-        <img src="Home Care Products.png" alt="Diaper" />
+        <div class="cat-card-ico">👶</div>
         <div class="cat-card-name">Diaper</div>
       </a>
       <a class="cat-card reveal d2" href="product/gloves/" style="background:#F3E9FB;">
-        <img src="BP Apparatus.png" alt="Gloves" />
+        <div class="cat-card-ico">🧤</div>
         <div class="cat-card-name">Gloves</div>
       </a>
       <a class="cat-card reveal d3" href="product/sswares/" style="background:#EAF7F1;">
-        <img src="SS Wares.png" alt="SS Wares" />
+        <div class="cat-card-ico">🥣</div>
         <div class="cat-card-name">SS Wares</div>
       </a>
       <a class="cat-card reveal d4" href="product/hospitalneeds/" style="background:#FBEAE5;">
-        <img src="Hospital Needs.png" alt="Hospital Needs" />
+        <div class="cat-card-ico">🏥</div>
         <div class="cat-card-name">Hospital Needs</div>
       </a>
     </div>
