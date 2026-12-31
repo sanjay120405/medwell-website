@@ -198,6 +198,43 @@
       width: 100%; height: auto; display: block;
       border-radius: var(--radius-xl);
     }
+
+    /* Hero carousel */
+    .hero-carousel { position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 24px 80px rgba(29,98,176,.2); aspect-ratio: 4/3; background: var(--teal-light); }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; display: flex; align-items: center; justify-content: center; }
+    .hero-slide.active { opacity: 1; z-index: 1; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-slide-tag {
+      position: absolute; left: 18px; bottom: 18px; z-index: 2;
+      background: rgba(10,47,92,.78); color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 99px;
+    }
+    .hero-rating-badge {
+      position: absolute; top: 16px; right: 16px; z-index: 3;
+      background: rgba(255,255,255,.92); color: var(--dark);
+      font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.9rem;
+      padding: 8px 14px; border-radius: 99px; box-shadow: var(--shadow-sm);
+    }
+    .hero-bottom-badge {
+      position: absolute; bottom: 16px; right: 16px; z-index: 3;
+      background: rgba(255,255,255,.92); color: var(--teal-dark);
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.74rem;
+      padding: 7px 14px; border-radius: 99px; box-shadow: var(--shadow-sm);
+    }
+    .hero-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,.85); color: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.8rem; transition: var(--transition);
+    }
+    .hero-nav:hover { background: var(--white); }
+    .hero-nav-prev { left: 14px; }
+    .hero-nav-next { right: 14px; }
+    .hero-dots-nav { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 3; display: flex; gap: 6px; }
+    .hero-dots-nav span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.6); cursor: pointer; transition: var(--transition); }
+    .hero-dots-nav span.active { background: var(--white); width: 20px; border-radius: 99px; }
     .hero-illustration {
       background: linear-gradient(135deg, #e8f6f6 0%, #f0fafa 60%, #e0f2f2 100%);
       border-radius: var(--radius-lg); padding: 24px; position: relative;
@@ -749,10 +786,29 @@
 
       <!-- Right visual -->
       <div class="hero-visual">
-        <div class="hero-img-box">
-          <img src="Gemini_Generated_Image_qeezxdqeezxdqeez.png" alt="Medical &amp; Surgical Equipment" class="hero-main-img" />
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slide active">
+            <img src="Gemini_Generated_Image_qeezxdqeezxdqeez.png" alt="Medical &amp; Surgical Equipment" class="hero-main-img" />
+            <span class="hero-slide-tag">Reliable Medical Equipment</span>
+          </div>
+          <div class="hero-slide">
+            <img src="surgical instruments.png" alt="Surgical Instruments" class="hero-main-img" />
+            <span class="hero-slide-tag">High-Grade Surgical Instruments</span>
+          </div>
+          <div class="hero-slide">
+            <img src="Patient Wheelchairs.png" alt="Patient Wheelchairs" class="hero-main-img" />
+            <span class="hero-slide-tag">Rehabilitation &amp; Mobility Aids</span>
+          </div>
+          <div class="hero-slide">
+            <img src="Hospital Furniture.png" alt="Hospital Furniture" class="hero-main-img" />
+            <span class="hero-slide-tag">Hospital Furniture &amp; Supplies</span>
+          </div>
+          <div class="hero-rating-badge">4.8/5</div>
+          <div class="hero-bottom-badge">ISO Certified &middot; 20+ Years Trusted</div>
+          <button class="hero-nav hero-nav-prev" id="heroPrev" aria-label="Previous slide">&#10094;</button>
+          <button class="hero-nav hero-nav-next" id="heroNext" aria-label="Next slide">&#10095;</button>
+          <div class="hero-dots-nav" id="heroDots"></div>
         </div>
-        
       </div>
 
     </div>
@@ -1652,6 +1708,34 @@ ${requirements}`;
       e.target.reset();
     }, 3000);
   }
+
+  // ── Hero carousel ──
+  (function(){
+    const root = document.getElementById('heroCarousel');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('.hero-slide'));
+    const dotsWrap = document.getElementById('heroDots');
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+    function go(n) {
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+    }
+    document.getElementById('heroPrev').addEventListener('click', () => go(idx - 1));
+    document.getElementById('heroNext').addEventListener('click', () => go(idx + 1));
+    let timer = setInterval(() => go(idx + 1), 4500);
+    root.addEventListener('mouseenter', () => clearInterval(timer));
+    root.addEventListener('mouseleave', () => { timer = setInterval(() => go(idx + 1), 4500); });
+  })();
 </script>
 </body>
 </html>
