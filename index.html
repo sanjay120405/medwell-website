@@ -19,23 +19,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --teal:        #1D62B0;
-      --teal-dark:   #124A8C;
-      --teal-deeper: #0A2F5C;
-      --teal-light:  #E8F1FC;
-      --teal-mid:    #2E7BCC;
+      --teal:        #0D7A7A;
+      --teal-dark:   #065A5A;
+      --teal-deeper: #044040;
+      --teal-light:  #E0F5F5;
+      --teal-mid:    #1A9090;
       --orange:      #E87820;
       --orange-dark: #C56010;
       --orange-light:#FFF3E0;
       --white:       #FFFFFF;
-      --off-white:   #F3F8FD;
-      --dark:        #102540;
-      --text:        #1C3350;
-      --text-muted:  #5E7290;
-      --border:      #CFE0F2;
-      --shadow-sm:   0 2px 12px rgba(29,98,176,.08);
-      --shadow-md:   0 8px 32px rgba(29,98,176,.14);
-      --shadow-lg:   0 20px 60px rgba(29,98,176,.18);
+      --off-white:   #F5FAFA;
+      --dark:        #0F2A2A;
+      --text:        #1A3A3A;
+      --text-muted:  #5A7A7A;
+      --border:      #C8E8E8;
+      --shadow-sm:   0 2px 12px rgba(13,122,122,.08);
+      --shadow-md:   0 8px 32px rgba(13,122,122,.14);
+      --shadow-lg:   0 20px 60px rgba(13,122,122,.18);
       --radius-sm:   8px;
       --radius-md:   14px;
       --radius-lg:   22px;
@@ -69,8 +69,8 @@
     .topbar-icon { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
 
     /* ── NAVBAR ── */
-    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(29,98,176,.1); transition: var(--transition); }
-    .navbar.scrolled { box-shadow: 0 4px 30px rgba(29,98,176,.18); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(13,122,122,.1); transition: var(--transition); }
+    .navbar.scrolled { box-shadow: 0 4px 30px rgba(13,122,122,.18); }
     .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
     .logo-wrap { display: flex; align-items: center; flex-shrink: 0; }
     .logo-wrap img { height: 50px; width: auto; }
@@ -86,14 +86,6 @@
     .nav-links a:hover, .nav-links a.active { color: var(--teal); }
     .nav-cta { display: inline-flex; padding: 9px 15px; font-size: 0.78rem; flex-shrink: 0; }
     @media(min-width:900px){ .nav-cta { padding: 12px 26px; font-size: 0.88rem; } }
-
-    /* ── NAV SEARCH ── */
-    .nav-search { display: none; align-items: center; gap: 8px; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 99px; padding: 8px 16px; flex: 1; max-width: 360px; margin: 0 16px; }
-    @media(min-width:1100px){ .nav-search { display: flex; } }
-    .nav-search svg { width: 17px; height: 17px; fill: var(--text-muted); flex-shrink: 0; }
-    .nav-search input { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.86rem; color: var(--text); width: 100%; }
-    .nav-search input::placeholder { color: var(--text-muted); }
-    .nav-search:focus-within { border-color: var(--teal); background: var(--white); }
 
     /* ── NAVBAR MOBILE LAYOUT ── */
     @media(max-width:899px){
@@ -118,7 +110,7 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: var(--radius-sm); font-family: 'Poppins', sans-serif; font-size: 0.88rem; font-weight: 600; transition: var(--transition); white-space: nowrap; cursor: pointer; border: none; }
     .btn-primary { background: var(--orange); color: var(--white); box-shadow: 0 4px 18px rgba(232,120,32,.35); }
     .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,120,32,.45); }
-    .btn-teal { background: var(--teal); color: var(--white); box-shadow: 0 4px 18px rgba(29,98,176,.3); }
+    .btn-teal { background: var(--teal); color: var(--white); box-shadow: 0 4px 18px rgba(13,122,122,.3); }
     .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); }
     .btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
     .btn-outline:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
@@ -152,14 +144,14 @@
     }
     .hero-dots {
       position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(circle, rgba(29,98,176,.06) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(13,122,122,.06) 1px, transparent 1px);
       background-size: 28px 28px;
     }
     .hero-circle {
       position: absolute; border-radius: 50%; pointer-events: none;
     }
-    .hero-circle-1 { width: 420px; height: 420px; background: rgba(29,98,176,.05); top: -140px; right: -100px; }
-    .hero-circle-2 { width: 260px; height: 260px; border: 2px solid rgba(29,98,176,.07); bottom: -80px; left: -60px; }
+    .hero-circle-1 { width: 420px; height: 420px; background: rgba(13,122,122,.05); top: -140px; right: -100px; }
+    .hero-circle-2 { width: 260px; height: 260px; border: 2px solid rgba(13,122,122,.07); bottom: -80px; left: -60px; }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 52px; align-items: center; position: relative; z-index: 1; }
     @media(min-width:900px){ .hero-grid { grid-template-columns: 1fr 1fr; gap: 64px; } .hero { padding: 90px 0 110px; } }
 
@@ -190,7 +182,7 @@
     .hero-visual { position: relative; }
     .hero-img-box {
       border-radius: var(--radius-xl);
-      box-shadow: 0 24px 80px rgba(29,98,176,.2);
+      box-shadow: 0 24px 80px rgba(13,122,122,.2);
       overflow: hidden;
       line-height: 0;
     }
@@ -227,7 +219,7 @@
     .cbadge.teal { background: var(--teal-light); color: var(--teal); }
 
     /* Floating cards */
-    .hfc { position: absolute; background: var(--white); border-radius: var(--radius-md); padding: 12px 16px; box-shadow: 0 12px 40px rgba(29,98,176,.18); display: flex; align-items: center; gap: 10px; animation: floatUp 4s ease-in-out infinite; z-index: 10; }
+    .hfc { position: absolute; background: var(--white); border-radius: var(--radius-md); padding: 12px 16px; box-shadow: 0 12px 40px rgba(13,122,122,.18); display: flex; align-items: center; gap: 10px; animation: floatUp 4s ease-in-out infinite; z-index: 10; }
     @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
     .hfc-1 { bottom: -14px; left: -18px; animation-delay: 0s; }
     .hfc-2 { top: 10px; right: -18px; animation-delay: -2s; }
@@ -259,32 +251,18 @@
     .section-title em { font-style: normal; color: var(--teal); }
     .section-sub { font-size: 0.95rem; color: var(--text-muted); margin-top: 10px; max-width: 540px; line-height: 1.7; }
 
-    /* ── PROMO CARDS ── */
-    .promo-wrap { padding: 0 20px 70px; max-width: 1200px; margin: 0 auto; }
-    .promo-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media(min-width:768px){ .promo-grid { grid-template-columns: repeat(3,1fr); } }
-    .promo-card { border-radius: var(--radius-lg); padding: 24px 26px; display: flex; align-items: center; gap: 16px; transition: var(--transition); }
-    .promo-card:hover { transform: translateY(-4px); }
-    .promo-card.pink { background: linear-gradient(135deg,#FCE4E8,#FBD4DB); }
-    .promo-card.green { background: linear-gradient(135deg,#E2F6E8,#CFF0D9); }
-    .promo-card.lav { background: linear-gradient(135deg,#F1E8FB,#E6D6F7); }
-    .promo-ico { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
-    .promo-title { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
-    .promo-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
-    .promo-card .btn { padding: 9px 18px; font-size: 0.78rem; }
-
     /* ── PRODUCTS ── */
     .products { padding: 90px 0 70px; background: var(--off-white); }
     .products-header { text-align: center; margin-bottom: 50px; }
     .products-header .section-sub { margin: 10px auto 0; }
-    .products-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
-    @media(min-width:600px){ .products-grid { grid-template-columns: repeat(3,1fr); gap: 22px; } }
-    @media(min-width:900px){ .products-grid { grid-template-columns: repeat(4,1fr); gap: 24px; } }
-    .pcard { background: var(--white); border-radius: var(--radius-md); border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); padding: 24px 18px 22px; text-align: center; transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+    .products-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    @media(min-width:600px){ .products-grid { grid-template-columns: repeat(3,1fr); gap: 18px; } }
+    @media(min-width:900px){ .products-grid { grid-template-columns: repeat(4,1fr); gap: 20px; } }
+    .pcard { background: var(--white); border-radius: var(--radius-md); border: 1.5px solid var(--border); padding: 26px 16px 20px; text-align: center; transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; }
     .pcard::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--orange)); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
     .pcard:hover::after { transform: scaleX(1); }
     .pcard:hover { box-shadow: var(--shadow-md); transform: translateY(-5px); border-color: var(--teal); }
-    .pcard-ico { width: 100%; aspect-ratio: 1/1; border-radius: var(--radius-md); background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; transition: var(--transition); overflow: hidden; }
+    .pcard-ico { width: 90px; height: 90px; border-radius: var(--radius-md); background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; transition: var(--transition); overflow: hidden; }
     .pcard-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); transition: transform .35s; }
     .pcard:hover .pcard-ico { background: var(--teal-light); box-shadow: var(--shadow-sm); }
     .pcard:hover .pcard-ico img { transform: scale(1.08); }
@@ -405,7 +383,7 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
     .form-group input, .form-group select, .form-group textarea { padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text); background: var(--off-white); transition: var(--transition); outline: none; width: 100%; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 3px rgba(29,98,176,.1); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 3px rgba(13,122,122,.1); }
     .form-group textarea { resize: vertical; min-height: 110px; }
     .form-submit { margin-top: 8px; width: 100%; padding: 14px; font-size: 0.95rem; }
 
@@ -647,10 +625,6 @@
       <a href="#" class="logo-wrap">
         <img src="medwell logo.png" alt="Medwell Logix – Medical &amp; Surgicals" />
       </a>
-      <form class="nav-search" action="products.html" method="get">
-        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-        <input type="text" name="q" placeholder="What are you looking for today?" />
-      </form>
       <nav class="nav-links">
         <a href="#" class="active">Home</a>
         <a href="products.html">Products</a>
@@ -807,41 +781,11 @@
   </div>
 </div>
 
-<!-- ══ PROMO CARDS ══ -->
-<div class="promo-wrap">
-  <div class="promo-grid">
-    <div class="promo-card pink reveal">
-      <div class="promo-ico">🏷️</div>
-      <div>
-        <div class="promo-title">Get upto 50%* off</div>
-        <div class="promo-sub">On Selected Products</div>
-        <a href="products.html" class="btn btn-primary">Shop Now</a>
-      </div>
-    </div>
-    <div class="promo-card green reveal d1">
-      <div class="promo-ico">💬</div>
-      <div>
-        <div class="promo-title">WhatsApp Now</div>
-        <div class="promo-sub">Chat with us anytime</div>
-        <a href="https://wa.me/919790611559" target="_blank" class="btn btn-teal">Open Chat</a>
-      </div>
-    </div>
-    <div class="promo-card lav reveal d2">
-      <div class="promo-ico">📞</div>
-      <div>
-        <div class="promo-title">Need Buying Help</div>
-        <div class="promo-sub">We assist you anytime</div>
-        <a href="tel:+919790611559" class="btn btn-outline">Call Now</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ══ PRODUCTS ══ -->
 <section class="products" id="products">
   <div class="container">
     <div class="products-header">
-      <div class="section-tag"><span></span>Explore Categories</div>
+      <div class="section-tag"><span></span>Our Products &amp; Services</div>
       <h2 class="section-title reveal">Everything For Your <em>Healthcare Needs</em></h2>
       <p class="section-sub reveal d1">Comprehensive range of medical and surgical products from ISO-certified manufacturers — quality and reliability at every step.</p>
     </div>
