@@ -8,12 +8,12 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --teal: #0D7A7A; --teal-dark: #065A5A; --teal-deeper: #044040; --teal-light: #E6F4F4;
+      --teal: #1D62B0; --teal-dark: #124A8C; --teal-deeper: #0A2F5C; --teal-light: #E8F1FC;
       --orange: #E87820; --orange-dark: #C45E10;
-      --white: #fff; --off-white: #F8FAFA; --border: #E0ECEC;
-      --text: #1A2E2E; --text-muted: #6B8A8A; --dark: #0A1A1A;
-      --shadow-sm: 0 1px 4px rgba(13,122,122,.08);
-      --shadow: 0 4px 20px rgba(13,122,122,.12);
+      --white: #fff; --off-white: #F3F8FD; --border: #CFE0F2;
+      --text: #1C3350; --text-muted: #5E7290; --dark: #102540;
+      --shadow-sm: 0 1px 4px rgba(29,98,176,.08);
+      --shadow: 0 4px 20px rgba(29,98,176,.12);
       --radius-sm: 8px; --radius: 12px;
       --transition: all .2s ease;
       --green: #16a34a; --green-light: #dcfce7;
@@ -34,8 +34,8 @@
 
     /* NAVBAR */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(13,122,122,.1); transition: var(--transition); }
-    .navbar.scrolled { box-shadow: 0 4px 30px rgba(13,122,122,.18); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(29,98,176,.1); transition: var(--transition); }
+    .navbar.scrolled { box-shadow: 0 4px 30px rgba(29,98,176,.18); }
     .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
     .logo-wrap { display: flex; align-items: center; flex-shrink: 0; }
     .logo-wrap img { height: 50px; width: auto; }
@@ -81,7 +81,7 @@
       font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text);
       background: var(--off-white); transition: border-color .2s, box-shadow .2s;
     }
-    .form-field select:focus, .form-field input:focus { outline: none; border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 3px rgba(13,122,122,.1); }
+    .form-field select:focus, .form-field input:focus { outline: none; border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 3px rgba(29,98,176,.1); }
     .add-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; background: var(--teal); color: var(--white); border: none; border-radius: var(--radius-sm); font-family: 'Poppins', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background .2s; white-space: nowrap; height: 42px; }
     .add-btn:hover { background: var(--teal-dark); }
 
